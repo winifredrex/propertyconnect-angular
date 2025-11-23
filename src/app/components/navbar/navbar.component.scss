@@ -1,0 +1,58 @@
+.logo img{
+    width: 150px;
+    height: 110px;
+    align-items: center;
+}
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #FEF7F2;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: black;
+  font-weight: 500;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-info img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #ccc;
+}
+
+.login-container {
+  display: flex;
+  align-items: center;
+  gap: 12px; 
+}
+
+.profile-icon {
+  font-size: 18px;
+}
+
+.login-container button {
+  background-color: #2B1B12 ;
+  color: white;
+  padding: 10px;
+  border-radius: 5px;
+  width: 100px;
+  margin-right: 10px;
+}
+
+.login-container button:hover {
+  background-color:   #8c6239;
+}

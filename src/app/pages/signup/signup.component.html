@@ -1,0 +1,54 @@
+
+
+<body>
+
+<!-- <app-toast></app-toast> -->
+
+<header>
+  <a href="/home"> 
+    <img src="https://i.postimg.cc/3JMXRnZt/Black-and-White-House-Real-Estate-Logo-removebg-preview.png">
+  </a>
+</header>
+
+
+     <div class="signup-container">
+
+        <div class="left-side-image">
+            <img src="https://i.postimg.cc/1tSxsLz5/Chat-GPT-Image-Oct-22-2025-02-01-09-PM.png">
+        </div>
+        <div class="right-side-signup">
+            <h1>CREATE ACCOUNT</h1>
+<form (ngSubmit)="signup()">
+<div class="name-row">
+  <input type="text" style="margin-bottom: 0; margin-top: 0;" [(ngModel)]="firstName" name="firstName" placeholder="First Name" required>
+  <input type="text" style="margin-bottom: 0; margin-top: 0;" [(ngModel)]="lastName" name="lastName" placeholder="Last Name" required>
+</div>
+
+
+  <input type="email" [(ngModel)]="email" name="email" placeholder="Email" required>
+  <input type="password" [(ngModel)]="password" name="password" placeholder="Password" required>
+  <input type="password" [(ngModel)]="confirmPassword" name="confirmPassword" placeholder="Confirm Password" required>
+
+
+  <div class="form-actions">
+  <div class="google-login-row">
+    <div id="googleBtn"></div>
+    <p class="login-text">
+      Already have an account?
+      <a href="/login" class="login-link">Login</a>
+    </p>
+</div>
+
+    <button type="submit" class="signup-btn">Sign Up</button>
+    
+  </div>
+</form>
+
+
+          
+            
+        </div>
+
+     </div>
+     <script src="script.js"></script>
+</body>

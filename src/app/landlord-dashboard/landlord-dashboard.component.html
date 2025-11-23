@@ -1,0 +1,73 @@
+<div class="dashboard-container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      Dashboard
+    </div>
+
+     <nav class="sidebar-nav">
+    <button 
+      *ngFor="let tab of tabs"
+      (click)="activeTab = tab.key"
+      [class.active]="activeTab === tab.key">
+      {{ tab.label }}
+    </button>
+
+    <button (click)="goToHome()">
+      Browse Houses
+    </button>
+  </nav>
+
+    <div class="sidebar-footer">
+      <p>{{ user?.firstName }} {{ user?.lastName }}</p>
+      <button (click)="logout()">Logout</button>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main class="main-content">
+
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <h1>{{ getActiveTabLabel() }}</h1>
+      <div class="top-bar-right">
+        <input type="text" placeholder="Search..." />
+        <button class="chat-btn" (click)="toggleChat()">
+          💬
+          <span class="badge">2</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Tab Views -->
+    <section class="tab-content">
+       <app-add-property *ngIf="activeTab === 'addProperty'"></app-add-property>
+      <app-properties *ngIf="activeTab === 'properties'"></app-properties>
+      <app-transactions *ngIf="activeTab === 'transactions'"></app-transactions>
+      <app-messages *ngIf="activeTab === 'messages'"></app-messages>
+      
+    </section>
+
+  </main>
+
+  <!-- Chat Panel -->
+  <div *ngIf="showChat" class="chat-panel">
+    <div class="chat-header">
+      <span>Chat</span>
+      <button (click)="toggleChat()">✖️</button>
+    </div>
+
+    <div class="chat-messages">
+      <div *ngFor="let msg of chatMessages" [class.me]="msg.from === 'me'" [class.other]="msg.from === 'other'">
+        {{ msg.text }}
+      </div>
+    </div>
+
+    <div class="chat-input">
+      <input [(ngModel)]="newMessage" placeholder="Type message..." />
+      <button (click)="sendMessage()">Send</button>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,38 @@
+<body>
+<header>
+  <a href="/home"> 
+    <img src="https://i.postimg.cc/3JMXRnZt/Black-and-White-House-Real-Estate-Logo-removebg-preview.png">
+  </a>
+</header>
+
+  <div class="signup-container">
+    <div class="left-side-image">
+      <img src="https://i.postimg.cc/1tSxsLz5/Chat-GPT-Image-Oct-22-2025-02-01-09-PM.png">
+    </div>
+
+    <div class="right-side-signup">
+      <h1>LOGIN</h1>
+
+      <form (submit)="login()">
+        <input type="email" placeholder="Email" required [(ngModel)]="email" name="email">
+        <input type="password" placeholder="Password" required [(ngModel)]="password" name="password">
+
+        <!-- ✅ Google Sign-In Button -->
+        <!-- <div id="googleBtn"></div> -->
+
+        <!-- <div class="role-selection">
+          <button type="button">Landlord</button>
+          <button type="button">Tenant</button>
+        </div> -->
+
+        <div class="form-actions">
+          <p class="login-text">
+            Don’t have an account?
+            <a href="/signup" class="login-link">SignUp</a>
+          </p>
+          <button type="submit" class="signup-btn">Login</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>

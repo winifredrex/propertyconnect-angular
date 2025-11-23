@@ -1,0 +1,188 @@
+:root{
+    --pimary-color: #FEF7F2;
+    --secondary-color: #DEC7BB;
+}
+
+body{
+    background-color: #FEF7F2;
+    font-family: "Montserrat", sans-serif;
+}
+header img{
+    height: 190px;
+}
+.signup-container{
+    background-color:#ffffff;
+    border-radius: 15px;
+    width: 60%;       
+    height: 500px;
+    margin: 0 auto;     
+    margin-bottom: 100px;
+    display: flex;  
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+.left-side-image img{
+    height: 400px;
+    width: 90%;
+    padding-left: 10px;
+}
+.right-side-signup{
+    background-color:  #DEC7BB;
+    width: 50%;
+    height: 500px;
+    border-radius: 0 15px 15px 0;
+    display: flex;
+    flex-direction: column; 
+    align-items: center;    
+    justify-content: flex-start; 
+    text-align: center;
+    padding-top: 20px;
+}
+
+.right-side-signup h1{
+    margin-top: 30px;
+    font-weight: 300;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+.right-side-signup form input {
+  display: block;
+  width: 300px;
+  padding: 10px;
+  margin: 15px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+.role-selection button{
+    background-color: #ffffff;
+    border: none;
+    color: #757575;
+    border-radius: 8px;
+    padding: 10px 20px;
+    margin: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.right-side-signup form input:focus {
+  outline: none; 
+  border-color: #A87C6F; 
+  background-color: #fff7f2; 
+  box-shadow: 0 0 5px rgba(168, 124, 111, 0.6); 
+}
+
+.role-selection button:hover {
+  background-color: #A87C6F; 
+  color: #ffffff;
+  transform: scale(1.05); 
+}
+.login-text{
+   font-size: 13px;
+}
+.signup-btn{
+    background-color: #000000;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 25px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+}
+.signup-btn:hover {
+    background-color: #A87C6F; 
+}
+.login-link{
+    color: #000000;
+    text-decoration: none;
+    font-weight: 600;
+}
+.login-container{
+    background-color:#ffffff;
+    border-radius: 15px;
+    width: 60%;       
+    height: 500px;
+    margin: 0 auto;     
+    margin-bottom: 100px;
+    display: flex;  
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+.form-actions{
+    margin-top: 20px;
+}
+.name-row input {
+  flex: 1;                /* share available space equally */
+  min-width: 0;           /* prevents overflow */
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  box-sizing: border-box; /* include padding inside width */
+  margin-bottom: 0;
+}
+.name-row {
+  display: flex;
+  gap: 10px; /* spacing between inputs */
+  width: 80%; /* optional: keep them smaller than parent width */
+  //  max-width: 450px; /* 🛑 NOW MATCHES single input max-width */
+  margin: 15px auto 0 auto; /* 🛑 FIX APPLIED: Set margin-bottom to 0 */
+}
+/* Keep other inputs fixed width but centered */
+.right-side-signup form input:not(.name-row input) {
+  width: 80%; /* fit nicely inside the right-side box */
+  max-width: 490px; 
+  margin: 15px auto;
+  display: block;
+}
+#googleBtn {
+  width: 50%;          /* same as your other inputs */
+  max-width: 40px;    /* same max width as inputs */
+  // margin: 15px auto;   /* center it */
+  margin-left: 180px;
+}
+.google-login-row {
+  display: flex;
+  align-items: center;
+  gap:10px;
+}
+
+// .left-side-login-image img{
+//     height: 500px;
+//     width: 80%;
+//     padding-left: 10px;
+// }
+// .right-side-login {
+//     background-color: var(--secondary-color);
+//     width: 50%;
+//     height: 480px;
+//     border-radius: 0 15px 15px 0;
+//     display: flex;
+//     flex-direction: column; 
+//     align-items: center;    
+//     justify-content: flex-start; 
+//     text-align: center;
+//     padding-top: 20px;
+// }
+// .right-side-login form input:focus {
+//   outline: none; 
+//   border-color: #A87C6F; 
+//   background-color: #fff7f2; 
+//   box-shadow: 0 0 5px rgba(168, 124, 111, 0.6); 
+// }
+// .right-side-login h1 {
+//   margin-top: 90px;
+//   font-weight: 300;
+//   margin-bottom: 20px;
+// }
+// .right-side-login form input {
+//   display: block;
+//   width: 300px;
+//   padding: 10px;
+//   margin: 15px 0;
+//   border-radius: 8px;
+//   border: 1px solid #ccc;
+//   font-size: 14px;
+//   outline: none;
+//   transition: border-color 0.3s ease;
+// }
+// .right-side-login form input:focus {
+//   border-color: #ffffff;
+//   background-color: #f8f8f8;
+// }

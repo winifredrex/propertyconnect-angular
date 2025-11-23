@@ -1,0 +1,23 @@
+<!-- transactions.component.html -->
+<table class="min-w-full bg-white rounded-lg shadow-md">
+  <thead class="bg-blue-600 text-white">
+    <tr>
+      <th class="py-3 px-4 text-left">ID</th>
+      <th class="py-3 px-4 text-left">Type</th>
+      <th class="py-3 px-4 text-left">Amount (₦)</th>
+      <th class="py-3 px-4 text-left">Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let txn of transactions" class="border-b hover:bg-gray-50">
+      <td class="py-2 px-4">{{ txn.id }}</td>
+      <td class="py-2 px-4">{{ txn.type }}</td>
+      <td class="py-2 px-4">{{ txn.amount | number }}</td>
+      <td class="py-2 px-4">{{ txn.date }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<div *ngIf="transactions.length === 0" class="text-center text-gray-500 py-6">
+  No transactions yet.
+</div>

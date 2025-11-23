@@ -1,0 +1,32 @@
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<header class="navbar">
+
+  <div class="logo">
+    <img src="https://i.postimg.cc/3JMXRnZt/Black-and-White-House-Real-Estate-Logo-removebg-preview.png" alt="Logo">
+  </div>
+
+  <nav class="nav-links">
+    <a *ngIf="authService.isLoggedIn()"
+       [routerLink]="authService.getUser()?.role === 'landlord' ? '/landlord-dashboard' : '/tenant-dashboard'">
+      Dashboard
+    </a>
+
+    <a href="#">Browse Properties</a>
+  </nav>
+
+  <ng-container *ngIf="authService.isLoggedIn(); else showLogin">
+    <div class="user-info">
+    <img [src]="authService.getUser()?.profileImage || 'assets/default-profile.png'" alt="User">
+      <span>{{ authService.getUser()?.firstName }}</span>
+      <button (click)="logout()">Logout</button>
+    </div>
+  </ng-container>
+
+<ng-template #showLogin>
+  <div class="login-container">
+    <i class="fa-solid fa-user profile-icon"></i>
+    <button [routerLink]="['/login']">Sign In</button>
+  </div>
+</ng-template>
+</header>

@@ -1,0 +1,83 @@
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<div class="profile-container">
+  <div class="profile-card">
+
+    <!-- PROFILE PICTURE UPLOAD -->
+<div class="image-upload" *ngIf="previewImage">
+  <img 
+    [src]="previewImage" 
+    alt="Profile" 
+    class="profile-preview"
+  />
+</div>
+
+    <h2>Complete Your Profile</h2>
+    <p>Welcome {{ greeting }} Please complete your profile to get started.</p>
+
+    <form (ngSubmit)="onSubmit()" #profileForm="ngForm">
+
+
+
+
+
+
+
+      <!-- ROLE SELECTION -->
+      <label class="role-label">I am a:</label>
+
+      <div class="role-options">
+        <label class="role-box" [class.active]="profile.role === 'tenant'">
+          <input type="radio" [(ngModel)]="profile.role" name="role" value="tenant" required />
+          <div>
+            <span><img src="https://i.postimg.cc/yd1PPB4H/home.png" /> Tenant</span>
+            <p>Looking for properties to rent</p>
+          </div>
+        </label>
+
+        <label class="role-box" [class.active]="profile.role === 'landlord'">
+          <input type="radio" [(ngModel)]="profile.role" name="role" value="landlord" required />
+          <div>
+            <span> <img src="https://i.postimg.cc/SsPMMpmD/tenant.png" /> Landlord</span>
+            <p>Have properties to rent out</p>
+          </div>
+        </label>
+      </div>
+
+      
+
+      <!-- NAME -->
+      <div class="input-row">
+        <input [(ngModel)]="profile.firstName" name="firstName" type="text" placeholder="First Name" required />
+        <input [(ngModel)]="profile.lastName" name="lastName" type="text" placeholder="Last Name" required />
+      </div>
+
+      <!-- PHONE -->
+      <input [(ngModel)]="profile.phone" name="phone" type="tel" placeholder="Phone Number" required />
+
+      <!-- ADDRESS FIELDS -->
+      <input [(ngModel)]="profile.address" name="address" type="text" placeholder="Address" />
+
+      <div class="input-row">
+        <input [(ngModel)]="profile.city" name="city" type="text" placeholder="City" />
+        <input [(ngModel)]="profile.state" name="state" type="text" placeholder="State" />
+      </div>
+
+      <!-- BIO -->
+      <textarea [(ngModel)]="profile.bio" name="bio" placeholder="Bio (Optional)"></textarea>
+
+      
+
+      <!-- SUBMIT -->
+        <div class="form-actions">
+        <button type="submit" class="submit-btn">Complete Profile</button>
+        <label class="upload-btn">
+          Upload Picture
+          <input type="file" accept="image/*" (change)="onImageSelected($event)" />
+        </label>
+      </div>
+
+    </form>
+  </div>
+</div>

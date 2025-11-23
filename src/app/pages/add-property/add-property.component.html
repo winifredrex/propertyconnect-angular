@@ -1,0 +1,70 @@
+<div class="upload-container">
+  <h2>🏠 Landlord Property Upload</h2>
+  <p class="intro">
+    Please provide accurate details and upload verification documents to confirm ownership.
+  </p>
+
+  <form (ngSubmit)="addProperty()" #propertyForm="ngForm" enctype="multipart/form-data">
+    
+    <!-- Step 1 -->
+    <section class="form-section">
+      <h3>1️⃣ Landlord Verification</h3>
+
+      <label>Full Name</label>
+      <input type="text" [(ngModel)]="property.ownerName" name="ownerName" required placeholder="Enter your full name">
+
+      <label>Identification Type</label>
+      <select [(ngModel)]="property.idType" name="idType" required>
+        <option value="">Select ID type</option>
+        <option value="national-id">National ID</option>
+        <option value="passport">Passport</option>
+        <option value="drivers-license">Driver’s License</option>
+        <option value="voters-card">Voter’s Card</option>
+      </select>
+
+      <label>Upload ID Document</label>
+      <input type="file" (change)="onIdUpload($event)" accept="image/*,.pdf">
+    </section>
+
+    <!-- Step 2 -->
+    <section class="form-section">
+      <h3>2️⃣ Property Details</h3>
+
+      <label>Property Title</label>
+      <input type="text" [(ngModel)]="property.title" name="title" required placeholder="Enter property title">
+
+      <label>Property Description</label>
+      <textarea [(ngModel)]="property.description" name="description" rows="4" required placeholder="Describe your property"></textarea>
+
+      <div class="row">
+        <div>
+          <label>Location</label>
+          <input type="text" [(ngModel)]="property.location" name="location" required placeholder="e.g., Abuja">
+        </div>
+        <div>
+          <label>Price (₦)</label>
+          <input type="number" [(ngModel)]="property.price" name="price" required placeholder="Enter price">
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3 -->
+    <section class="form-section">
+      <h3>3️⃣ Upload Property Images</h3>
+      <p class="hint">Upload clear photos of your house or land (max 5 images).</p>
+      <input type="file" multiple (change)="onImageUpload($event)" accept="image/*">
+      <div class="image-preview">
+        <img *ngFor="let img of previewImages" [src]="img" alt="preview">
+      </div>
+    </section>
+
+    <!-- Step 4 -->
+    <section class="form-section">
+      <h3>4️⃣ Property Ownership Document</h3>
+      <p class="hint">Upload your property’s proof of ownership (C of O, Deed, or Rent Agreement).</p>
+      <input type="file" (change)="onPropertyDocUpload($event)" accept="image/*,.pdf">
+    </section>
+
+    <button type="submit" class="submit-btn">✅ Submit Property for Verification</button>
+  </form>
+</div>

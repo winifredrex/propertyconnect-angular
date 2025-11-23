@@ -1,0 +1,6 @@
+<div class="toast-container">
+  <div *ngIf="visible" class="toast" [ngClass]="message?.type">
+    <span class="toast-text">{{ message?.text }}</span>
+    <button class="close-btn" (click)="close()">×</button>
+  </div>
+</div>

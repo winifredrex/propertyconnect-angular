@@ -1,0 +1,176 @@
+:root{
+    --pimary-color: #FEF7F2;
+    --secondary-color: #DEC7BB;
+    --dark-color:#442d20;
+    --input-color: #A87C6F;
+}
+
+body{
+    background-color: #FEF7F2;
+    font-family: "Montserrat", sans-serif;
+}
+header img{
+    height: 190px;
+}
+.signup-container{
+    background-color:#ffffff;
+    border-radius: 15px;
+    width: 60%;       
+    height: 500px;
+    margin: 0 auto;     
+    margin-bottom: 100px;
+    
+    /* 🛑 FIX 1: Change to Grid */
+    display: grid;
+    
+    /* 🛑 FIX 2: Define two equal columns (1fr for left, 1fr for right) */
+    grid-template-columns: 1fr 1fr; 
+    
+    /* Ensure content is centered vertically within the 500px height */
+    align-items: center; 
+    
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.left-side-image img{
+    /* The left side now automatically takes 1fr width from the container */
+    height: 400px;
+    width: 90%;
+    padding-left: 10px;
+    /* Optional: Center the image within its grid cell */
+    display: block; 
+    margin: 0 auto;
+}
+
+.right-side-signup{
+    background-color:  #DEC7BB;
+    /* 🛑 FIX 3: REMOVE fixed width. It now takes 1fr automatically. */
+    /* width: 50%; <--- REMOVED */
+    
+    /* Let the height adjust naturally if needed, but keeping 500px for consistency */
+    height: 500px; 
+    
+    border-radius: 0 15px 15px 0;
+    
+    /* This section remains Flexbox to arrange the vertical content (h1, form, etc.) */
+    display: flex;
+    flex-direction: column; 
+    align-items: center;    
+    justify-content: flex-start; 
+    text-align: center;
+    padding-top: 20px;
+}
+
+.right-side-signup h1{
+    margin-top: 100px;
+    font-weight: 300;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+.right-side-signup form input {
+  display: block;
+  width: 300px;
+  padding: 10px;
+  margin: 15px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+.role-selection button{
+    background-color: #ffffff;
+    border: none;
+    color: #757575;
+    border-radius: 8px;
+    padding: 10px 20px;
+    margin: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.right-side-signup form input:focus {
+  outline: none; 
+  border-color: #A87C6F; 
+  background-color: #fff7f2; 
+  box-shadow: 0 0 5px rgba(168, 124, 111, 0.6); 
+}
+
+.role-selection button:hover {
+  background-color: #A87C6F; 
+  color: #ffffff;
+  transform: scale(1.05); 
+}
+.login-text{
+   font-size: 13px;
+}
+.signup-btn{
+    background-color: #000000;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 25px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+}
+.signup-btn:hover {
+    background-color: #A87C6F; 
+}
+.login-link{
+    color: #000000;
+    text-decoration: none;
+    font-weight: 600;
+}
+.login-container{
+    background-color:#ffffff;
+    border-radius: 15px;
+    width: 60%;       
+    height: 500px;
+    margin: 0 auto;     
+    margin-bottom: 100px;
+    display: flex;  
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+.form-actions{
+    margin-top: 20px;
+}
+// .left-side-login-image img{
+//     height: 500px;
+//     width: 80%;
+//     padding-left: 10px;
+// }
+// .right-side-login {
+//     background-color: var(--secondary-color);
+//     width: 50%;
+//     height: 480px;
+//     border-radius: 0 15px 15px 0;
+//     display: flex;
+//     flex-direction: column; 
+//     align-items: center;    
+//     justify-content: flex-start; 
+//     text-align: center;
+//     padding-top: 20px;
+// }
+// .right-side-login form input:focus {
+//   outline: none; 
+//   border-color: #A87C6F; 
+//   background-color: #fff7f2; 
+//   box-shadow: 0 0 5px rgba(168, 124, 111, 0.6); 
+// }
+// .right-side-login h1 {
+//   margin-top: 90px;
+//   font-weight: 300;
+//   margin-bottom: 20px;
+// }
+// .right-side-login form input {
+//   display: block;
+//   width: 300px;
+//   padding: 10px;
+//   margin: 15px 0;
+//   border-radius: 8px;
+//   border: 1px solid #ccc;
+//   font-size: 14px;
+//   outline: none;
+//   transition: border-color 0.3s ease;
+// }
+// .right-side-login form input:focus {
+//   border-color: #ffffff;
+//   background-color: #f8f8f8;
+// }
