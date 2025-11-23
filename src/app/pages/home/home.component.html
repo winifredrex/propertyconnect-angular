@@ -1,0 +1,62 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- Hero -->
+<section class="hero">
+ <div class="hero-content">
+    <h1>Find Your <br> Dream Home</h1>
+    <p>Explore our curated selection of exquisite <br> properties meticulously tailored to your unique dream home vision.</p>
+    <button class="signup-btn">Sign In</button>
+  </div>
+  <div class="hero-image">
+   <img src="https://i.postimg.cc/1tSxsLz5/Chat-GPT-Image-Oct-22-2025-02-01-09-PM.png"  />
+  </div>
+</section>
+
+<div class="search-bar">
+  <div class="input-box">
+    <i class="fa-solid fa-location-dot"></i>
+    <input type="text" placeholder="Location" [(ngModel)]="searchLocation">
+  </div>
+
+  <div class="input-box">
+    <i class="fa-solid fa-house"></i>
+    <input type="text" placeholder="Type" [(ngModel)]="searchType">
+  </div>
+
+  <div class="input-box">
+    <i class="fa-solid fa-naira-sign"></i>
+    <input type="text" placeholder="Price Range" [(ngModel)]="searchPrice">
+  </div>
+
+  <button class="signup-btn" (click)="filterProperties()">Search</button>
+</div>
+
+<!-- Property Cards -->
+<div class="grid">
+  <div *ngFor="let property of filteredProperties" class="property">
+    <div class="image-container">
+      <img [src]="property.images[0]" alt="Property image" class="property-image" />
+    </div>
+    
+    <div class="property-details">
+      <span class="text-sm text-gray-700">Landlord: {{ property.ownerName || 'Unknown' }}</span>
+      <br>
+      <strong><i class="fa-solid fa-location-dot"></i> {{ property.location }}</strong><br>
+      {{ property.rooms }} Rooms | {{ property.size }} sq ft<br>
+      ₦{{ property.price | number }}
+
+    
+    <div class="button-row">
+      <button class="view-details-btn" (click)="viewProperty(property.id)">View Details</button>
+      <button 
+        class="message-btn" 
+        (click)="contactLandlord(property)"
+        [class.logged-out]="!authService.isLoggedIn()"> Message Landlord
+      </button>
+    </div>
+  </div>
+  </div>
+</div>
+
+
+
